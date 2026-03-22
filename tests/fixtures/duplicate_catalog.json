@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "input": "alpha",
+      "expected": "A"
+    },
+    {
+      "id": "case-1",
+      "input": "beta",
+      "expected": "B"
+    }
+  ]
+}

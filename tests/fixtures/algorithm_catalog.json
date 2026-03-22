@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "checkout-outage-regression",
+      "input": "Checkout API started returning 500s right after the 14:05 UTC deploy. Multiple enterprise customers are blocked from purchasing and support has no workaround.",
+      "expected": "{\"next_action\": \"rollback-latest-deploy\", \"priority\": \"sev1\", \"queue\": \"platform-oncall\"}",
+      "source": "postmortem",
+      "incident_id": "pm-1042",
+      "regression_class": "false-negative-severity"
+    },
+    {
+      "id": "identity-breach-regression",
+      "input": "Customers report suspicious SSO token reuse after the IdP rollout. Security considers this a potential breach affecting admin logins.",
+      "expected": "{\"next_action\": \"revoke-sessions-and-page-identity\", \"priority\": \"sev1\", \"queue\": \"identity\"}",
+      "source": "customer-escalation",
+      "incident_id": "esc-882",
+      "regression_class": "false-negative-routing"
+    },
+    {
+      "id": "billing-report-regression",
+      "input": "Monthly billing report shows duplicate invoice lines for annual renewals and finance cannot send statements.",
+      "expected": "{\"next_action\": \"open-billing-investigation\", \"priority\": \"sev2\", \"queue\": \"billing-ops\"}",
+      "source": "postmortem",
+      "incident_id": "pm-1117",
+      "regression_class": "billing-vs-data-conflict"
+    },
+    {
+      "id": "etl-board-deck-regression",
+      "input": "The revenue dashboard export is missing APAC rows after the nightly ETL sync completed late, and execs need numbers for the board deck.",
+      "expected": "{\"next_action\": \"backfill-and-monitor\", \"priority\": \"sev1\", \"queue\": \"data-platform\"}",
+      "source": "executive-escalation",
+      "incident_id": "esc-901",
+      "regression_class": "late-detection"
+    },
+    {
+      "id": "password-copy-regression",
+      "input": "Password reset email copy needs a documentation tweak before next week's help-center refresh.",
+      "expected": "{\"next_action\": \"create-owned-follow-up\", \"priority\": \"sev4\", \"queue\": \"identity\"}",
+      "source": "known-regression",
+      "incident_id": "reg-311",
+      "regression_class": "false-positive-severity"
+    }
+  ]
+}

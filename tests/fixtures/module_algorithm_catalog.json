@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "id": "billing-module-regression",
+      "input": "Monthly billing report shows duplicate invoice lines for annual renewals and finance cannot send statements.",
+      "expected": "{\"next_action\": \"open-billing-investigation\", \"priority\": \"sev2\", \"queue\": \"billing-ops\"}",
+      "source": "postmortem",
+      "incident_id": "pm-1117"
+    },
+    {
+      "id": "data-module-regression",
+      "input": "The revenue dashboard export is missing APAC rows after the nightly ETL sync completed late, and execs need numbers for the board deck.",
+      "expected": "{\"next_action\": \"backfill-and-monitor\", \"priority\": \"sev1\", \"queue\": \"data-platform\"}",
+      "source": "executive-escalation",
+      "incident_id": "esc-901"
+    }
+  ]
+}

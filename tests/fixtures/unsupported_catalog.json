@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {
+      "id": "unsupported-ticket",
+      "input": "Please send a sticker pack to the conference booth.",
+      "expected": "{\"next_action\": \"create-owned-follow-up\", \"priority\": \"sev4\", \"queue\": \"customer-support\"}",
+      "source": "out-of-scope-request",
+      "incident_id": "misc-1"
+    }
+  ]
+}

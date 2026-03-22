@@ -1,0 +1,50 @@
+name: Production Release Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      catalog_version:
+        description: Version label to write into the generated benchmark catalog.
+        required: true
+        default: 2026-03-staging-regressions
+      algorithm_version:
+        description: Algorithm version label recorded in the benchmark results.
+        required: true
+        default: v5
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      BENCHMARK_PRODUCTION_ENDPOINT: ${{ secrets.BENCHMARK_PRODUCTION_ENDPOINT }}
+      BENCHMARK_PRODUCTION_API_KEY: ${{ secrets.BENCHMARK_PRODUCTION_API_KEY }}
+      BENCHMARK_PRODUCTION_TIMEOUT_SECONDS: ${{ vars.BENCHMARK_PRODUCTION_TIMEOUT_SECONDS || '5.0' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate endpoint configuration
+        run: |
+          test -n "$BENCHMARK_PRODUCTION_ENDPOINT"
+
+      - name: Run production release validation
+        run: |
+          python -m src.release_validation \
+            benchmarks/sources/incident_regressions.jsonl \
+            benchmarks/generated/${{ inputs.catalog_version }}.json \
+            artifacts/${{ inputs.catalog_version }}-results.json \
+            --catalog-version "${{ inputs.catalog_version }}" \
+            --algorithm-version "${{ inputs.algorithm_version }}"
+
+      - name: Upload validation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-release-validation-${{ inputs.catalog_version }}
+          path: |
+            benchmarks/generated/${{ inputs.catalog_version }}.json
+            artifacts/${{ inputs.catalog_version }}-results.json
