@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "id": "billing-custom-module",
+      "input": "Invoice totals are incorrect for annual renewals and finance needs a billing review today.",
+      "expected": "{\"next_action\": \"open-billing-investigation\", \"priority\": \"sev3\", \"queue\": \"billing-ops\"}",
+      "source": "known-regression",
+      "incident_id": "reg-412"
+    },
+    {
+      "id": "data-custom-module",
+      "input": "The usage export for RevOps is missing yesterday's rows after the ETL sync completed late.",
+      "expected": "{\"next_action\": \"backfill-and-monitor\", \"priority\": \"sev3\", \"queue\": \"data-platform\"}",
+      "source": "known-regression",
+      "incident_id": "reg-413"
+    }
+  ]
+}

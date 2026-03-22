@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "case-1",
+      "input": "2 + 2",
+      "expected": "5"
+    },
+    {
+      "id": "case-2",
+      "input": "capital of France",
+      "expected": "Paris"
+    }
+  ]
+}
